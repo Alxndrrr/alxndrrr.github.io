@@ -25,18 +25,15 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/fonts/press-start-2p.css?v=121a536b4e68">
-    <link rel="stylesheet" href="/assets/fonts/space-mono.css?v=121a536b4e68">
+    <link rel="stylesheet" href="/assets/fonts/press-start-2p.css?v=d8fd1af80533">
+    <link rel="stylesheet" href="/assets/fonts/space-mono.css?v=d8fd1af80533">
     <link rel="preload" href="/assets/fonts/pixelify-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=121a536b4e68">
-    <link rel="stylesheet" href="/assets/theme/css/screen.css?v=121a536b4e68">
-    <link rel="stylesheet" href="/assets/theme/css/cards.css?v=121a536b4e68">
-    <link rel="stylesheet" href="/assets/style.css?v=121a536b4e68">
-    <link rel="stylesheet" href="/assets/themes.css?v=121a536b4e68">
-    <script src="/assets/site.js?v=121a536b4e68" defer=""></script>
-
-    <script defer="" src="https://stats.alxndrr.nl/script.js" data-website-id="f833479c-4944-419d-8e78-5b3e383130ac"></script>
-
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=d8fd1af80533">
+    <link rel="stylesheet" href="/assets/theme/css/screen.css?v=d8fd1af80533">
+    <link rel="stylesheet" href="/assets/theme/css/cards.css?v=d8fd1af80533">
+    <link rel="stylesheet" href="/assets/style.css?v=d8fd1af80533">
+    <link rel="stylesheet" href="/assets/themes.css?v=d8fd1af80533">
+    <script src="/assets/site.js?v=d8fd1af80533" defer=""></script>
 </head>
 <body class="post-template is-head-left-logo is-dropdown-loaded">
 
@@ -102,8 +99,30 @@
 </nav>
 
 </div>
-    <footer class="site-footer outer"><div class="inner"><p class="site-footer-copyright">© 2026 Alex van der Weij. Mede mogelijk gemaakt dankzij heel veel middagdutjes.</p></div></footer>
+    <footer class="site-footer outer"><div class="inner"><p class="site-footer-copyright">© 2026 Alex van der Weij. Mede mogelijk gemaakt dankzij heel veel middagdutjes.</p>
+        <button type="button" class="analytics-settings" id="analytics-settings" aria-controls="analytics-choice" hidden="">Cookiekeuze</button>
+    </div></footer>
 </div>
+
+    <section class="analytics-choice" id="analytics-choice" aria-labelledby="analytics-title" tabindex="-1" hidden="">
+    <h2 id="analytics-title">Mag ik je bezoek meetellen?</h2>
+    <p>Met Google Analytics zie ik welke pagina’s mensen lezen op mijn blog en filmsite. Alleen met je toestemming gebruikt Google hiervoor cookies. Ik gebruik de gegevens niet voor advertenties.</p>
+    <details>
+        <summary>Privacy en cookies</summary>
+        <p>Ik ben Alex van der Weij. Met je toestemming laat ik Google Ireland meten welke pagina’s je bezoekt, hoe ver je scrolt, welke externe links je aanklikt en welke bestanden je downloadt. Google krijgt ook informatie over de verwijzende website, je browser en je apparaat.</p>
+        <p>Google Analytics gebruikt de cookies <code>_ga</code> en <code>_ga_…</code> om bezoekers en bezoeken uit elkaar te houden. Die cookies blijven maximaal 180 dagen staan.</p>
+        <p>Ik bewaar je keuze 180 dagen in één cookie voor beide sites. Via ‘Cookiekeuze’ onderaan elke pagina kun je je toestemming intrekken. Dan stopt de meting en verwijder ik de Analytics-cookies uit deze browser.</p>
+        <p><a href="https://policies.google.com/technologies/partner-sites?hl=nl" rel="noreferrer">Hoe Google gegevens verwerkt</a> · <a href="https://www.alxndrr.nl/over/">Over Alex en contact</a></p>
+    </details>
+    <p id="analytics-status" hidden=""></p>
+    <div>
+        <button type="button" class="pixel-button" data-choice="no">Weigeren</button>
+        <button type="button" class="pixel-button" data-choice="yes">Toestaan</button>
+    </div>
+</section>
+
+    <script defer="" src="/assets/analytics.js?v=d8fd1af80533" data-measurement-id="G-DSGPW4KW35"></script>
+
 
 
 </body></html>
