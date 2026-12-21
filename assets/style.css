@@ -749,12 +749,3 @@ a.stats-poster-link:hover img {border-color:var(--accent-color-1);}
  .hashtag-page .alx-home-desktop:has(.alx-home-blog-column + .alx-home-micro) > .alx-home-blog-column {grid-area:1 / 1;}
  .hashtag-page .alx-home-desktop:has(.alx-home-blog-column + .alx-home-micro) > .alx-home-micro {grid-area:1 / 2;}
 }
-
-/* Statistieken op de hoofdsite en de filmsite. */
-.analytics-settings {background:none;border:0;padding:4px 0;color:var(--accent-color-1);font:1.6rem/1.5 'Pixelify Sans',sans-serif;text-decoration:underline;cursor:pointer;}
-.analytics-choice {position:fixed;z-index:1500;inset:auto 0 0;margin:0 auto;width:min(100%,54rem);max-height:70vh;overflow:auto;padding:20px 24px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--border-color);border-radius:16px 16px 0 0;background:var(--surface-color);color:var(--text-color);font:1.5rem/1.5 var(--font-body-custom);}
-.analytics-choice h2 {margin:0;color:var(--heading-color);font:2.6rem/1.15 var(--font-heading-custom);}
-.analytics-choice p {margin:10px 0;}
-.analytics-choice :is(a,summary) {color:var(--accent-color-1);text-decoration:underline;cursor:pointer;}
-.analytics-choice div {display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
-.analytics-choice .pixel-button {margin:0;flex:1;cursor:pointer;}
