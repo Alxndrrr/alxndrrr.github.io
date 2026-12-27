@@ -61,10 +61,10 @@ production stylesheet in assets/built/screen.css
 
     /* Fonts */
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-    --font-heading-custom: "Special Gothic Condensed One", "Arial Narrow", "Roboto Condensed", sans-serif;
-    --font-menu-custom: "Fjalla One", "Arial Narrow", "Roboto Condensed", sans-serif;
-    --font-body-custom: "Bitter", Georgia, Times, serif;
-    --font-serif: "Bitter", Georgia, Times, serif;
+    --font-heading-custom: var(--font-heading);
+    --font-menu-custom: var(--font-menu);
+    --font-body-custom: var(--font-body);
+    --font-serif: var(--font-body);
     --font-mono: Menlo, Courier, monospace;
 
 }
@@ -536,7 +536,7 @@ html.dark-mode body {
     --neon-pink-3-dim: 80px;
     --neon-pink-4-dim: 94px;
     --neon-pink-5-dim: 140px;
-    --neon-color: var(--accent-color-1);
+    --neon-color: var(--accent-ink);
     position: relative;
     display: inline-block;
     overflow: visible;
@@ -1237,7 +1237,7 @@ html.gh-navigation-open {
 
 .alx-announcement-content a:hover {
     color: var(--heading-color);
-    text-decoration-color: var(--accent-color-1);
+    text-decoration-color: currentColor;
 }
 
 @media (max-width: 767px) {
@@ -1608,7 +1608,7 @@ html.gh-navigation-open {
 
 .alx-moment-card-title {
     margin: 12px 0 0;
-    color: var(--accent-color-1);
+    color: var(--accent-ink);
     font-family: var(--font-body-custom);
     font-size: clamp(1.38rem, 1.5vw, 1.75rem);
     font-weight: 800;
@@ -2213,7 +2213,7 @@ html.no-infinite-scroll .pagination {
 }
 
 .article-meta-divider {
-    color: rgba(170, 161, 195, 0.55);
+    color: color-mix(in srgb,var(--muted-color) 55%,transparent);
 }
 
 .article-meta-tag {
@@ -2379,9 +2379,9 @@ is the very first element in the post content */
 
 /* Now the content typography styles */
 .gh-content a {
-    color: var(--accent-color-1);
+    color: var(--link-color);
     text-decoration: underline;
-    text-decoration-color: var(--accent-color-1);
+    text-decoration-color: currentColor;
     text-underline-offset: 0.2em;
     word-break: break-word;
 }
@@ -3120,8 +3120,7 @@ html.dark-mode .gh-button-share:hover {
 }
 
 .alx-blog-archive-date,
-.alx-blog-archive-category,
-.alx-tags-index-card-count {
+.alx-blog-archive-category {
     font-family: var(--font-menu-custom);
     font-size: 1.15rem;
     font-weight: 600;
@@ -3153,9 +3152,9 @@ html.dark-mode .gh-button-share:hover {
     text-underline-offset: 0.22em;
 }
 
-.alx-blog-archive-link:hover {
-    color: var(--color-tag);
-    text-decoration-color: rgb(from var(--accent-color-1) r g b / 0.7);
+.alx-blog-archive-link:is(:hover, :focus-visible) {
+    color: var(--accent-hover);
+    text-decoration-color: currentColor;
 }
 
 .alx-blog-archive-empty,
@@ -3165,82 +3164,35 @@ html.dark-mode .gh-button-share:hover {
     font-size: 1.6rem;
 }
 
-.alx-tags-index-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(16px, 2vw, 24px);
-}
-
 .alx-tags-index-card {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: 14px;
-    min-height: 188px;
-    padding: clamp(22px, 3vw, 30px);
-    overflow: hidden;
-    color: var(--color-content);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 56px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--accent-ink);
     text-decoration: none;
-    background:
-        radial-gradient(circle at 92% 0, rgb(from var(--accent-color-1) r g b / 0.2), transparent 34%),
-        rgb(from var(--heading-color) r g b / 0.035);
-    border: 1px solid rgb(from var(--text-color) r g b / 0.14);
-    border-radius: 8px;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-}
-
-.alx-tags-index-card::after {
-    position: absolute;
-    right: -14px;
-    bottom: -28px;
-    content: "#";
-    color: rgb(from var(--accent-color-1) r g b / 0.12);
-    font-family: var(--font-heading-custom);
-    font-size: 12rem;
-    font-weight: 800;
-    line-height: 1;
-}
-
-.alx-tags-index-card:hover {
-    color: var(--color-content);
-    background:
-        radial-gradient(circle at 92% 0, rgb(from var(--accent-color-1) r g b / 0.32), transparent 38%),
-        rgb(from var(--heading-color) r g b / 0.055);
-    border-color: rgb(from var(--accent-color-1) r g b / 0.52);
-    transform: translateY(-2px);
 }
 
 .alx-tags-index-card-name {
-    position: relative;
-    z-index: 1;
-    color: var(--color-tag);
-    font-family: var(--font-menu-custom);
-    font-size: clamp(2rem, 2.3vw, 2.8rem);
-    font-weight: 600;
-    line-height: 1;
+    font: 600 1.8rem/1.45 var(--font-body);
     text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
 }
 
-.alx-tags-index-card-description {
-    position: relative;
-    z-index: 1;
-    color: rgb(from var(--text-color) r g b / 0.78);
-    font-family: var(--font-body-custom);
-    font-size: 1.42rem;
-    line-height: 1.45;
+.alx-tags-index-card:is(:hover, :focus-visible) .alx-tags-index-card-name {
+    color: var(--accent-hover);
 }
 
 .alx-tags-index-card-count {
-    position: relative;
-    z-index: 1;
-    align-self: end;
-    color: var(--color-date);
-}
-
-@media (max-width: 900px) {
-    .alx-tags-index-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    color: var(--muted-color);
+    font: 400 1.4rem/1.5 var(--font-body);
+    margin-inline-start: auto;
 }
 
 @media (max-width: 640px) {
@@ -3267,14 +3219,6 @@ html.dark-mode .gh-button-share:hover {
     .alx-blog-archive-category {
         order: 0;
         text-align: left;
-    }
-
-    .alx-tags-index-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .alx-tags-index-card {
-        min-height: 156px;
     }
 }
 
@@ -3743,7 +3687,7 @@ html.dark-mode .site-footer {
 
 .site-footer-intro-content a {
     padding: 0 0.08em 0.04em;
-    color: var(--accent-color-1);
+    color: var(--accent-ink);
     font-weight: 700;
     text-decoration: none;
     border-bottom: 1px solid rgba(255, 140, 150, 0.42);
@@ -4052,7 +3996,7 @@ html.dark-mode .gh-content :not(pre) > code {
 }
 
 :where(html.dark-mode) .gh-content a {
-    color: var(--accent-color-1);
+    color: var(--link-color);
 }
 
 html.dark-mode .gh-content > blockquote:not([class]),
@@ -4276,7 +4220,7 @@ html.dark-mode .footer-cta-title {
     }
 
     :where(html.auto-color) .gh-content a {
-        color: var(--accent-color-1);
+        color: var(--link-color);
     }
 
     html.auto-color .gh-content > blockquote:not([class]),
@@ -4973,9 +4917,9 @@ the right place. Onward!
 }
 
 .alx-micro-card-body a {
-    color: var(--accent-color-1);
+    color: var(--link-color);
     text-decoration: underline;
-    text-decoration-color: var(--accent-color-1);
+    text-decoration-color: currentColor;
     text-underline-offset: 0.2em;
 }
 

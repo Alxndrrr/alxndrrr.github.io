@@ -84,7 +84,14 @@
 /zaterdagochtend-is-weer-voor-tekenfilms/ /blog/zaterdagochtend-is-weer-voor-tekenfilms/ 301
 /boeken-lezen/ /blog/boeken-lezen/ 301
 /twee-controllers-en-geen-wifi/ /blog/twee-controllers-en-geen-wifi/ 301
-/currently/ /nu/ 301
+/currently/ /momenten/ 301
+/nu/ /momenten/ 301
+/collecties/ /tags/ 301
+/collecties/gtavi/ /tag/games/ 301
+/collecties/films/ /tag/films/ 301
+/collecties/series/ /tag/series/ 301
+/collecties/games/ /tag/games/ 301
+/collecties/tech/ /tag/tech/ 301
 /stats/ /het-beste-van/ 301
 /stats/2026/ /het-beste-van/2026/ 301
 /stats/2027/ /het-beste-van/2027/ 301
