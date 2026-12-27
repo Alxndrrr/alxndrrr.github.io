@@ -8,7 +8,7 @@
 
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://umami-antelope-72.pikapod.net/script.js';
+    script.src = 'https://stats.alxndrr.nl/script.js';
     script.dataset.websiteId = websiteId;
     script.dataset.domains = location.hostname;
     document.head.appendChild(script);
