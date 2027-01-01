@@ -67,3 +67,28 @@ document.documentElement.classList.replace('no-js', 'js');
   });
  });
 })();
+
+/* Elk kijkjaar heeft een eigen pagina. Oude links met ?jaar= blijven werken. */
+(() => {
+    const select = document.querySelector('#film-year');
+    if (!select) return;
+    const url = new URL(location.href);
+    const oldYear = url.searchParams.get('jaar');
+    url.searchParams.delete('jaar');
+    const oldOption = [...select.options].find(option => option.dataset.year === oldYear);
+    if (oldOption) {
+        url.pathname = oldOption.value;
+        location.replace(url);
+        return;
+    }
+    const current = select.querySelector('option[selected]').value;
+    window.addEventListener('pageshow', () => { select.value = current; });
+    select.addEventListener('change', () => {
+        const next = new URL(location.href);
+        next.pathname = select.value;
+        next.searchParams.delete('jaar');
+        next.hash = '';
+        location.assign(next);
+    });
+    select.closest('.film-period').hidden = false;
+})();
